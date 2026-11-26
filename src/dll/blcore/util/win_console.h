@@ -1,5 +1,5 @@
-#ifndef BLCORE_WIN_CONSOLE_H
-#define BLCORE_WIN_CONSOLE_H
+#ifndef BLCORE_UTIL_WIN_CONSOLE_H
+#define BLCORE_UTIL_WIN_CONSOLE_H
 
 #include "blcore/blcore.h"
 
@@ -26,4 +26,4 @@ class WinConsole {
 
 }  // namespace blcore
 
-#endif  // BLCORE_WIN_CONSOLE_H
+#endif  // BLCORE_UTIL_WIN_CONSOLE_H

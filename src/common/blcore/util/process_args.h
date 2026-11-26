@@ -1,5 +1,5 @@
-#ifndef BLCORE_PROCESS_ARGS_H
-#define BLCORE_PROCESS_ARGS_H
+#ifndef BLCORE_UTIL_PROCESS_ARGS_H
+#define BLCORE_UTIL_PROCESS_ARGS_H
 
 #include "blcore/blcore.h"
 
@@ -32,4 +32,4 @@ class ProcessArgs {
 
 }  // namespace blcore::util
 
-#endif  // BLCORE_PROCESS_ARGS_H
+#endif  // BLCORE_UTIL_PROCESS_ARGS_H

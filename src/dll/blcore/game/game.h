@@ -4,6 +4,8 @@
 #include "blcore/blcore.h"
 #include "blcore/plugin/plugin_runtime.h"
 
+#include <string_view>
+
 namespace blcore::game {
 
 struct AddressTable {

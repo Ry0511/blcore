@@ -1,5 +1,5 @@
-#ifndef BLCORE_PLUGIN_API_V1_H
-#define BLCORE_PLUGIN_API_V1_H
+#ifndef BLCORE_PLUGIN_PLUGIN_API_V1_H
+#define BLCORE_PLUGIN_PLUGIN_API_V1_H
 
 #include "blcore/api/api.h"
 #include "blcore/blcore.h"
@@ -36,4 +36,4 @@ BLCORE_API_FN(blcore::ApiResult, blcore_register_plugin_api_v1, blcore::PluginHa
     blcore_plugin_entry(::blcore::PluginHandle* handle) noexcept(false)
 // NOLINTEND(cppcoreguidelines-macro-usage, bugprone-macro-parentheses)
 
-#endif  // BLCORE_PLUGIN_API_V1_H
+#endif  // BLCORE_PLUGIN_PLUGIN_API_V1_H

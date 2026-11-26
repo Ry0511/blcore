@@ -104,10 +104,13 @@ target_include_directories(blcore_dll PUBLIC src/dll/include PRIVATE src/dll ${C
 target_compile_definitions(blcore_dll PRIVATE BLCORE_EXPORTS)
 target_link_libraries(blcore_dll PUBLIC blcore_common libhat::libhat PRIVATE minhook blcore_settings)
 
-install(TARGETS blcore_dll RUNTIME DESTINATION .)
+option(BLCORE_INSTALL "Install blcore.dll and its pdb" ${PROJECT_IS_TOP_LEVEL})
+if (BLCORE_INSTALL)
+  install(TARGETS blcore_dll RUNTIME DESTINATION .)
 
-if (MSVC)
-  install(FILES $<TARGET_PDB_FILE:blcore_dll> DESTINATION . OPTIONAL)
+  if (MSVC)
+    install(FILES $<TARGET_PDB_FILE:blcore_dll> DESTINATION . OPTIONAL)
+  endif ()
 endif ()
 
 ################################################################################

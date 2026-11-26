@@ -1,5 +1,5 @@
-#ifndef BLCORE_COMMON_H
-#define BLCORE_COMMON_H
+#ifndef BLCORE_UTIL_COMMON_H
+#define BLCORE_UTIL_COMMON_H
 
 #include "blcore/blcore.h"
 
@@ -22,4 +22,4 @@ std::wstring widen(std::string_view str);
 
 }  // namespace blcore::util
 
-#endif  // BLCORE_COMMON_H
+#endif  // BLCORE_UTIL_COMMON_H
