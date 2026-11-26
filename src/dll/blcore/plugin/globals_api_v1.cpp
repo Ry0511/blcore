@@ -1,5 +1,6 @@
 #include "blcore/pch.h"
 
+#include "blcore/engine/gmalloc.h"
 #include "blcore/game/game.h"
 #include "blcore/plugin/globals_api_v1.h"
 #include "blcore/util/logging.h"
@@ -21,6 +22,10 @@ ue3::FMalloc** BLCORE_CALL gmalloc() noexcept(false) {
 }
 
 }  // namespace
+
+engine::GMalloc engine::gmalloc() {
+    return GMalloc{blcore::gmalloc()};
+}
 
 }  // namespace blcore
 

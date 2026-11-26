@@ -24,11 +24,6 @@ inline GNames gnames() {
     return GNames{gnames != nullptr ? gnames() : nullptr};
 }
 
-inline GMalloc gmalloc() {
-    const auto gmalloc = globals_api().gmalloc;
-    return GMalloc{gmalloc != nullptr ? gmalloc() : nullptr};
-}
-
 inline ue3::UObject* static_find_object(
     ue3::UClass* cls,
     ue3::UObject* outer,

@@ -54,6 +54,8 @@ class GMalloc {
     ue3::FMalloc** m_GMalloc{nullptr};
 };
 
+GMalloc gmalloc();
+
 }  // namespace blcore::engine
 
 #endif  // BLCORE_ENGINE_GMALLOC_H
