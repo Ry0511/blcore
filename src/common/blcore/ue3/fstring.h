@@ -6,7 +6,6 @@
 
 #include <string>
 #include <string_view>
-#include <utility>
 
 namespace blcore::ue3 {
 
@@ -21,22 +20,11 @@ struct FString {
     explicit FString(std::wstring_view text);
     explicit FString(std::string_view text);
     FString(const FString& other);
-    FString& operator=(const FString& other);
+    FString(FString&& other) noexcept;
     ~FString();
 
-    FString(FString&& other) noexcept
-        : Data{std::exchange(other.Data, nullptr)},
-          ArrayNum{std::exchange(other.ArrayNum, 0)},
-          ArrayMax{std::exchange(other.ArrayMax, 0)} {}
-
-    FString& operator=(FString&& other) noexcept {
-        clear();
-        Data = std::exchange(other.Data, nullptr);
-        ArrayNum = std::exchange(other.ArrayNum, 0);
-        ArrayMax = std::exchange(other.ArrayMax, 0);
-        return *this;
-    }
-
+    FString& operator=(const FString& other);
+    FString& operator=(FString&& other) noexcept;
     FString& operator=(std::wstring_view text);
 
     void clear();
