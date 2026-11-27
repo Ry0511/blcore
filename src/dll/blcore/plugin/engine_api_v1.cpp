@@ -1,22 +1,34 @@
 #include "blcore/pch.h"
 
-#include "blcore/game/game.h"
 #include "blcore/plugin/engine_api_v1.h"
+
+#include "blcore/game/game.h"
 #include "blcore/util/logging.h"
 
 namespace blcore {
 
 namespace {
 
-using StaticFindObjectFn = ue3::UObject*(__cdecl*)(ue3::UClass*, ue3::UObject*, const wchar_t*, uint32_t);
+// clang-format off
 
-using StaticLoadObjectFn = ue3::UObject*(__cdecl*)(ue3::UClass*,
-                                                   ue3::UObject*,
-                                                   const wchar_t*,
-                                                   const wchar_t*,
-                                                   uint32_t,
-                                                   ue3::UObject*,
-                                                   uint32_t);
+using StaticFindObjectFn = ue3::UObject*(__cdecl*)(
+    ue3::UClass*,
+    ue3::UObject*,
+    const wchar_t*,
+    uint32_t
+);
+
+using StaticLoadObjectFn = ue3::UObject*(__cdecl*)(
+    ue3::UClass*,
+    ue3::UObject*,
+    const wchar_t*,
+    const wchar_t*,
+    uint32_t,
+    ue3::UObject*,
+    uint32_t
+);
+
+// clang-format on
 
 ue3::UObject* BLCORE_CALL static_find_object(
     ue3::UClass* cls,

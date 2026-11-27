@@ -18,7 +18,7 @@ void BLCORE_CALL get_name(const char** out_name, size_t* out_size) {
 
 void BLCORE_CALL get_version(blcore::PluginVersion_v1* out) {
     BLCORE_INFO("[{}] get_version", NAME);
-    *out = {.major = 1, .minor = 0, .patch = 0};
+    *out = blcore::PluginVersion_v1{.major = 1, .minor = 0, .patch = 0};
 }
 
 blcore::ApiResult BLCORE_CALL on_load() {

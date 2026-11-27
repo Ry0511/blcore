@@ -28,10 +28,15 @@ class ScanResult {
 
     bool write(ptrdiff_t offset, std::span<const uint8_t> bytes) const {
         if (!has_result()) {
-            BLCORE_ERROR("Can't write {} bytes to an empty scan result", bytes.size());
+            BLCORE_ERROR("can't write {} bytes to an empty scan result", bytes.size());
             return false;
         }
-        return blcore_write_protected_memory(m_Address + offset, bytes.data(), bytes.size()) == API_OK;
+        return blcore_write_protected_memory(
+                   m_Address + offset,
+                   bytes.data(),
+                   bytes.size()
+               )
+               == API_OK;
     }
 
    private:

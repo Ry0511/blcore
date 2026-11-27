@@ -11,7 +11,7 @@ namespace blcore::engine {
 
 class GNames {
    public:
-    explicit GNames(ue3::TArray<ue3::FNameEntry*>* array) : m_Entries{array} {}
+    explicit GNames(ue3::TArray<ue3::FNameEntry*>* array);
 
     [[nodiscard]] ue3::TArray<ue3::FNameEntry*>* data() const {
         return m_Entries;

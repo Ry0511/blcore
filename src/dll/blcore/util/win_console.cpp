@@ -1,11 +1,12 @@
 #include "blcore/pch.h"
 
+#include "blcore/util/win_console.h"
+
+#include "blcore/util/common.h"
+
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <Windows.h>
-
-#include "blcore/util/common.h"
-#include "blcore/util/win_console.h"
 
 namespace blcore {
 
@@ -41,7 +42,7 @@ void WinConsole::write(std::string_view text) const {
         return;
     }
     const std::wstring wide = util::widen(text);
-    DWORD written = 0;
+    DWORD written{0};
     WriteConsoleW(m_Handle, wide.data(), static_cast<DWORD>(wide.size()), &written, nullptr);
 }
 

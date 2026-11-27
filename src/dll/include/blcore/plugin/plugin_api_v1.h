@@ -16,7 +16,10 @@ struct PluginVersion_v1 {
 
 using PluginApi_OnLoad = ApiResult(BLCORE_CALL*)() noexcept(false);
 using PluginApi_OnShutdown = void(BLCORE_CALL*)() noexcept(false);
-using PluginApi_GetName = void(BLCORE_CALL*)(const char** out_name, size_t* out_size) noexcept(false);
+using PluginApi_GetName = void(BLCORE_CALL*)(
+    const char** out_name,
+    size_t* out_size
+) noexcept(false);
 using PluginApi_GetVersion = void(BLCORE_CALL*)(PluginVersion_v1* out) noexcept(false);
 
 struct PluginApi_v1 {
@@ -28,7 +31,12 @@ struct PluginApi_v1 {
 
 }  // namespace blcore
 
-BLCORE_API_FN(blcore::ApiResult, blcore_register_plugin_api_v1, blcore::PluginHandle* handle, const blcore::PluginApi_v1* api);
+BLCORE_API_FN(
+    blcore::ApiResult,
+    blcore_register_plugin_api_v1,
+    blcore::PluginHandle* handle,
+    const blcore::PluginApi_v1* api
+);
 
 // NOLINTBEGIN(cppcoreguidelines-macro-usage, bugprone-macro-parentheses)
 #define BLCORE_PLUGIN_ENTRY(handle)                          \

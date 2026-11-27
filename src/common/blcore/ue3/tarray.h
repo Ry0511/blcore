@@ -16,7 +16,7 @@ struct TArray {
     int32_t ArrayMax{0};
 
     [[nodiscard]] std::span<T> span() const {
-        return {Data, static_cast<size_t>(ArrayNum)};
+        return std::span<T>{Data, static_cast<size_t>(ArrayNum)};
     }
 
     [[nodiscard]] size_t size() const {

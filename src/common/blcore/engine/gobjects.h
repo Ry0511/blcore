@@ -11,7 +11,7 @@ namespace blcore::engine {
 
 class GObjects {
    public:
-    explicit GObjects(ue3::TArray<ue3::UObject*>* array) : m_Objects{array} {}
+    explicit GObjects(ue3::TArray<ue3::UObject*>* array);
 
     [[nodiscard]] ue3::TArray<ue3::UObject*>* data() const { return m_Objects; }
     [[nodiscard]] size_t size() const { return objects().size(); }

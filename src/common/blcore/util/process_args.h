@@ -18,12 +18,12 @@ class ProcessArgs {
     ProcessArgs& operator=(ProcessArgs&&) = delete;
 
     // case insensitive
-    bool is_first(std::string_view arg) const;
-    bool contains(std::string_view arg) const;
+    [[nodiscard]] bool is_first(std::string_view arg) const;
+    [[nodiscard]] bool contains(std::string_view arg) const;
 
-    bool is_make_commandlet() const { return is_first("make"); }
-    bool is_editor() const { return contains("-editor"); }
-    bool is_game() const { return !is_make_commandlet() && !is_editor(); }
+    [[nodiscard]] bool is_make_commandlet() const { return is_first("make"); }
+    [[nodiscard]] bool is_editor() const { return contains("-editor"); }
+    [[nodiscard]] bool is_game() const { return !is_make_commandlet() && !is_editor(); }
 
    private:
     wchar_t** m_Argv{nullptr};

@@ -12,43 +12,20 @@ inline constexpr uint32_t DEFAULT_ALIGNMENT = 8;
 
 class GMalloc {
    public:
-    explicit GMalloc(ue3::FMalloc** gmalloc) : m_GMalloc{gmalloc} {}
+    explicit GMalloc(ue3::FMalloc** gmalloc);
 
-    [[nodiscard]] ue3::FMalloc** data() const {
-        return m_GMalloc;
-    }
-
+    [[nodiscard]] ue3::FMalloc** data() const { return m_GMalloc; }
     [[nodiscard]] ue3::FMalloc* get() const {
         return (m_GMalloc != nullptr) ? *m_GMalloc : nullptr;
     }
 
-    [[nodiscard]] void* malloc(
-        size_t size,
-        uint32_t alignment = DEFAULT_ALIGNMENT
-    ) const {
-        ue3::FMalloc* fmalloc = get();
-        return (fmalloc != nullptr)
-                   ? fmalloc->Malloc(static_cast<uint32_t>(size), alignment)
-                   : nullptr;
-    }
-
+    [[nodiscard]] void* malloc(size_t size, uint32_t alignment = DEFAULT_ALIGNMENT) const;
     [[nodiscard]] void* realloc(
         void* original,
         size_t size,
         uint32_t alignment = DEFAULT_ALIGNMENT
-    ) const {
-        ue3::FMalloc* fmalloc = get();
-        return (fmalloc != nullptr)
-                   ? fmalloc->Realloc(original, static_cast<uint32_t>(size), alignment)
-                   : nullptr;
-    }
-
-    void free(void* data) const {
-        ue3::FMalloc* fmalloc = get();
-        if (fmalloc != nullptr && data != nullptr) {
-            fmalloc->Free(data);
-        }
-    }
+    ) const;
+    void free(void* data) const;
 
    private:
     ue3::FMalloc** m_GMalloc{nullptr};

@@ -6,7 +6,7 @@
 namespace blcore::game {
 
 void Game::start(const fs::path& plugin_dir) {
-    BLCORE_INFO("Starting for {}", name());
+    BLCORE_INFO("starting for {}", name());
     initialise();
     m_Plugins.load(plugin_dir);
 }

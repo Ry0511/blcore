@@ -1,9 +1,10 @@
 #include "blcore/pch.h"
 
-#include <libhat.hpp>
-
 #include "blcore/game/bl1/game_impl.h"
+
 #include "blcore/util/sigscan.h"
+
+#include <libhat.hpp>
 
 namespace blcore::game::bl1 {
 

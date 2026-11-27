@@ -22,12 +22,12 @@ template <typename Signature>
 void* find(std::string_view name, const Signature& signature, size_t offset = 0) {
     const auto result = hat::find_pattern(signature, ".text");
     if (!result.has_result()) {
-        BLCORE_ERROR("Failed to find {}", name);
+        BLCORE_ERROR("failed to find {}", name);
         return nullptr;
     }
 
     void* address = result.get() + offset;
-    BLCORE_INFO("Found {} at {}", name, address);
+    BLCORE_INFO("found {} at {}", name, address);
     return address;
 }
 
@@ -35,7 +35,7 @@ template <typename T = void*, typename Signature>
 T* find_global(std::string_view name, const Signature& signature, size_t offset) {
     const auto result = hat::find_pattern(signature, ".text");
     if (!result.has_result()) {
-        BLCORE_ERROR("Failed to find {}", name);
+        BLCORE_ERROR("failed to find {}", name);
         return nullptr;
     }
 
@@ -54,7 +54,7 @@ T* find_global(std::string_view name, const Signature& signature, size_t offset)
         address = reinterpret_cast<T*>(addr);
     }
 
-    BLCORE_INFO("Found {} at {}", name, static_cast<const void*>(address));
+    BLCORE_INFO("found {} at {}", name, static_cast<const void*>(address));
     return address;
 }
 

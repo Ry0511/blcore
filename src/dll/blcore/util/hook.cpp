@@ -1,14 +1,14 @@
 #include "blcore/pch.h"
 
+#include "blcore/api/hook.h"
+
+#include "blcore/util/common.h"
+#include "blcore/util/logging.h"
+
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <Windows.h>
-
 #include <MinHook.h>
-
-#include "blcore/util/common.h"
-#include "blcore/api/hook.h"
-#include "blcore/util/logging.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 // | PRIVATE |
@@ -20,13 +20,13 @@ using MinHookFn = MH_STATUS(WINAPI*)(LPVOID target);
 
 blcore::ApiResult apply(std::string_view action, MinHookFn fn, void* target) {
     if (target == nullptr) {
-        BLCORE_ERROR("Can't {} a hook with a null target", action);
+        BLCORE_ERROR("can't {} a hook with a null target", action);
         return blcore::API_FAIL;
     }
 
     const MH_STATUS status = fn(target);
     if (status != MH_OK) {
-        BLCORE_ERROR("Failed to {} hook at {}: {}", action, target, MH_StatusToString(status));
+        BLCORE_ERROR("failed to {} hook at {}: {}", action, target, MH_StatusToString(status));
         return blcore::API_FAIL;
     }
 
@@ -41,13 +41,13 @@ blcore::ApiResult apply(std::string_view action, MinHookFn fn, void* target) {
 
 BLCORE_API_FN(blcore::ApiResult, blcore_hook_create, void* target, void* detour, void** original) {
     if (target == nullptr || detour == nullptr) {
-        BLCORE_ERROR("Can't create a hook with a null target or detour");
+        BLCORE_ERROR("can't create a hook with a null target or detour");
         return blcore::API_FAIL;
     }
 
     const MH_STATUS status = MH_CreateHook(target, detour, original);
     if (status != MH_OK) {
-        BLCORE_ERROR("Failed to create hook at {}: {}", target, MH_StatusToString(status));
+        BLCORE_ERROR("failed to create hook at {}: {}", target, MH_StatusToString(status));
         return blcore::API_FAIL;
     }
 
@@ -66,14 +66,14 @@ BLCORE_API_FN(
     void** out_target
 ) {
     if (module == nullptr || name == nullptr || detour == nullptr) {
-        BLCORE_ERROR("Can't create an export hook with a null module, name or detour");
+        BLCORE_ERROR("can't create an export hook with a null module, name or detour");
         return blcore::API_FAIL;
     }
 
     const std::wstring module_str{module, module_len};
     const std::string name_str{name, name_len};
 
-    void* target = nullptr;
+    void* target{nullptr};
     const MH_STATUS status = MH_CreateHookApiEx(
         module_str.c_str(),
         name_str.c_str(),
@@ -84,7 +84,7 @@ BLCORE_API_FN(
 
     if (status != MH_OK) {
         BLCORE_ERROR(
-            "Failed to create hook on {}!{}: {}",
+            "failed to create hook on {}!{}: {}",
             blcore::util::narrow(module_str),
             name_str,
             MH_StatusToString(status)

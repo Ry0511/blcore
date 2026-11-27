@@ -16,8 +16,8 @@ constexpr auto ENTRY_NAME = "blcore_plugin_entry";
 using EntryFn = ApiResult(BLCORE_CALL*)(PluginHandle* handle) noexcept(false);
 
 std::string plugin_name(const PluginApi_v1& api, const fs::path& path) {
-    const char* name = nullptr;
-    size_t size = 0;
+    const char* name{nullptr};
+    size_t size{0};
     api.get_name(&name, &size);
     return (name != nullptr)
                ? std::string{name, size}
@@ -35,7 +35,7 @@ std::unique_ptr<PluginHandle> load_plugin(const fs::path& path) {
 
     void* module = util::load_library(path);
     if (module == nullptr) {
-        BLCORE_ERROR("Failed to load {}", file);
+        BLCORE_ERROR("failed to load {}", file);
         return nullptr;
     }
 
@@ -81,7 +81,7 @@ std::unique_ptr<PluginHandle> load_plugin(const fs::path& path) {
         return unload();
     }
 
-    BLCORE_INFO("Loaded plugin {} v{}", handle->name, version);
+    BLCORE_INFO("loaded plugin {} v{}", handle->name, version);
     return handle;
 }
 
@@ -94,10 +94,14 @@ std::unique_ptr<PluginHandle> load_plugin(const fs::path& path) {
 void PluginRuntime::load(const fs::path& dir) {
     std::error_code error{};
     if (!fs::is_directory(dir, error)) {
-        BLCORE_INFO("No plugin folder at {}", util::narrow(dir.wstring()));
+        BLCORE_INFO("no plugin folder at {}", util::narrow(dir.wstring()));
 
         if (!fs::create_directories(dir, error) && error) {
-            BLCORE_ERROR("Failed to create plugin folder at {}: {}", util::narrow(dir.wstring()), error.message());
+            BLCORE_ERROR(
+                "failed to create plugin folder at {}: {}",
+                util::narrow(dir.wstring()),
+                error.message()
+            );
         }
         return;
     }

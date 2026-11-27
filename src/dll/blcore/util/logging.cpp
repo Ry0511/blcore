@@ -1,8 +1,9 @@
 #include "blcore/pch.h"
 
+#include "blcore/util/logging_backend.h"
+
 #include "blcore/util/common.h"
 #include "blcore/util/logging.h"
-#include "blcore/util/logging_backend.h"
 #include "blcore/util/win_console.h"
 
 namespace blcore::logging {
@@ -34,7 +35,6 @@ std::atomic_bool _initialised{false};
 ////////////////////////////////////////////////////////////////////////////////
 
 std::string_view level_name(Level level) {
-    // clang-format off
     switch (level) {
         case Level::Misc:  return "MISC ";
         case Level::Info:  return "INFO ";
@@ -42,7 +42,6 @@ std::string_view level_name(Level level) {
         case Level::Debug: return "DEBUG";
         case Level::Error: return "ERROR";
     }
-    // clang-format on
     return "UNKNOWN";
 }
 
@@ -61,7 +60,11 @@ std::string timestamp(clock::time_point time) {
 }
 
 void format_message(std::string& out, const Message& message) {
-    const std::string prefix = std::format("{} | {} | ", timestamp(message.time), level_name(message.level));
+    const std::string prefix = std::format(
+        "{} | {} | ",
+        timestamp(message.time),
+        level_name(message.level)
+    );
 
     std::string_view rest = message.msg;
     while (true) {
@@ -97,7 +100,7 @@ void write_raw_text(const std::string& text) {
         file.flush();
     }
 
-    if (_console) {
+    if (_console.has_value()) {
         _console->write(text);
     }
 }
@@ -107,7 +110,7 @@ void logger_thread() {
     std::string local_text{};
 
     while (true) {
-        bool stop = false;
+        bool stop{false};
         {
             std::unique_lock lock{_queue_mutex};
             _queue_cv.wait_for(
@@ -199,7 +202,7 @@ void set_console_logging(bool enabled) {
     const std::scoped_lock lock{_sinks_mutex};
     if (!enabled) {
         _console.reset();
-    } else if (!_console) {
+    } else if (!_console.has_value()) {
         _console.emplace();
     }
 }
@@ -207,7 +210,10 @@ void set_console_logging(bool enabled) {
 void add_log_file(const fs::path& out, bool append) {
     std::ofstream file{out, append ? std::ios::app : std::ios::trunc};
     if (!file.is_open()) {
-        enqueue(Level::Error, std::format("failed to open log file '{}'", util::narrow(out.wstring())));
+        enqueue(
+            Level::Error,
+            std::format("failed to open log file '{}'", util::narrow(out.wstring()))
+        );
         return;
     }
 

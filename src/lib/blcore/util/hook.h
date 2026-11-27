@@ -66,11 +66,11 @@ bool install(void* target, Fn detour, Fn* original = nullptr) {
 template <FunctionPointer Fn>
 bool install(std::string_view name, void* target, Fn detour, Fn* original = nullptr) {
     if (!install(target, detour, original)) {
-        BLCORE_ERROR("Failed to hook {}", name);
+        BLCORE_ERROR("failed to hook {}", name);
         return false;
     }
 
-    BLCORE_INFO("Hooked {} at {}", name, target);
+    BLCORE_INFO("hooked {} at {}", name, target);
     return true;
 }
 

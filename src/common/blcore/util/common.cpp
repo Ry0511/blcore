@@ -1,12 +1,12 @@
-#include <array>
-#include <string>
-#include <string_view>
+#include "blcore/util/common.h"
 
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <Windows.h>
 
-#include "blcore/util/common.h"
+#include <array>
+#include <string>
+#include <string_view>
 
 namespace blcore::util {
 
@@ -19,7 +19,7 @@ fs::path module_dir(void* module) {
     );
 
     if (len == 0 || len == path.size()) {
-        return {};
+        return fs::path{};
     }
 
     return fs::path{
@@ -46,10 +46,19 @@ void free_library(void* module) {
 // NOLINTBEGIN(bugprone-suspicious-stringview-data-usage)
 std::string narrow(std::wstring_view str) {
     if (str.empty()) {
-        return {};
+        return std::string{};
     }
     const auto str_len = static_cast<int>(str.size());
-    const int size = WideCharToMultiByte(CP_UTF8, 0, str.data(), str_len, nullptr, 0, nullptr, nullptr);
+    const int size = WideCharToMultiByte(
+        CP_UTF8,
+        0,
+        str.data(),
+        str_len,
+        nullptr,
+        0,
+        nullptr,
+        nullptr
+    );
     std::string out(static_cast<size_t>(size), '\0');
     WideCharToMultiByte(CP_UTF8, 0, str.data(), str_len, out.data(), size, nullptr, nullptr);
     return out;
@@ -57,7 +66,7 @@ std::string narrow(std::wstring_view str) {
 
 std::wstring widen(std::string_view str) {
     if (str.empty()) {
-        return {};
+        return std::wstring{};
     }
     const auto str_len = static_cast<int>(str.size());
     const int size = MultiByteToWideChar(CP_UTF8, 0, str.data(), str_len, nullptr, 0);

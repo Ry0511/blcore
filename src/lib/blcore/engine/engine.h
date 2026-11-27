@@ -14,34 +14,18 @@
 
 namespace blcore::engine {
 
-inline GObjects gobjects() {
-    const auto gobjects = globals_api().gobjects;
-    return GObjects{gobjects != nullptr ? gobjects() : nullptr};
-}
+GObjects gobjects();
+GNames gnames();
 
-inline GNames gnames() {
-    const auto gnames = globals_api().gnames;
-    return GNames{gnames != nullptr ? gnames() : nullptr};
-}
-
-inline ue3::UObject* static_find_object(
+ue3::UObject* static_find_object(
     ue3::UClass* cls,
     ue3::UObject* outer,
     const wchar_t* name,
     bool exact_class = false
-) {
-    const auto static_find_object = engine_api().static_find_object;
-    if (static_find_object == nullptr) {
-        return nullptr;
-    }
-    return static_find_object(cls, outer, name, exact_class ? 1U : 0U);
-}
+);
+void* static_find_object_address();
 
-inline void* static_find_object_address() {
-    return engine_api().static_find_object_address;
-}
-
-inline ue3::UObject* static_load_object(
+ue3::UObject* static_load_object(
     ue3::UClass* cls,
     ue3::UObject* outer,
     const wchar_t* name,
@@ -49,29 +33,10 @@ inline ue3::UObject* static_load_object(
     uint32_t load_flags = 0,
     ue3::UObject* sandbox = nullptr,
     bool allow_object_reconciliation = true
-) {
-    const auto static_load_object = engine_api().static_load_object;
-    if (static_load_object == nullptr) {
-        return nullptr;
-    }
-    return static_load_object(
-        cls,
-        outer,
-        name,
-        filename,
-        load_flags,
-        sandbox,
-        allow_object_reconciliation ? 1U : 0U
-    );
-}
+);
+void* static_load_object_address();
 
-inline void* static_load_object_address() {
-    return engine_api().static_load_object_address;
-}
-
-inline ue3::UObject* find_object(const wchar_t* path) {
-    return static_find_object(nullptr, nullptr, path);
-}
+ue3::UObject* find_object(const wchar_t* path);
 
 template <typename T = ue3::UObject>
 T* find_object(ue3::UClass* cls, const wchar_t* path) {
@@ -83,16 +48,7 @@ T* load_object(ue3::UClass* cls, const wchar_t* path, uint32_t load_flags = 0) {
     return static_cast<T*>(static_load_object(cls, nullptr, path, nullptr, load_flags));
 }
 
-inline ue3::UClass* find_class(const wchar_t* path) {
-    static ue3::UClass* class_class = nullptr;
-    if (class_class == nullptr) {
-        class_class = find_object<ue3::UClass>(nullptr, L"Core.Class");
-    }
-
-    return (class_class != nullptr)
-               ? find_object<ue3::UClass>(class_class, path)
-               : nullptr;
-}
+ue3::UClass* find_class(const wchar_t* path);
 
 }  // namespace blcore::engine
 

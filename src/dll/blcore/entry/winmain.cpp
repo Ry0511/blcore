@@ -1,16 +1,15 @@
 #include "blcore/pch.h"
 
-#define WIN32_LEAN_AND_MEAN
-#define NOMINMAX
-#include <Windows.h>
-
-#include <MinHook.h>
-
 #include "blcore/game/game.h"
 #include "blcore/util/common.h"
 #include "blcore/util/logging.h"
 #include "blcore/util/logging_backend.h"
 #include "blcore/version.h"
+
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <Windows.h>
+#include <MinHook.h>
 
 namespace blcore {
 
@@ -22,14 +21,14 @@ namespace {
 
 using IsDebuggerPresentFn = BOOL(WINAPI*)();
 
-HMODULE _blcore_module = nullptr;
-IsDebuggerPresentFn _original_is_debugger_present = nullptr;
+HMODULE _blcore_module{nullptr};
+IsDebuggerPresentFn _fn_is_debugger_present{nullptr};
 std::atomic_bool _plugins_loaded{false};
 std::recursive_mutex _api_mutex;
 
 BOOL WINAPI is_debugger_present_hook() {
     if (_plugins_loaded) {
-        return _original_is_debugger_present();
+        return _fn_is_debugger_present();
     }
 
     const std::scoped_lock lock{_api_mutex};
@@ -43,11 +42,11 @@ BOOL WINAPI is_debugger_present_hook() {
             logging::log(logging::Level::Info, get_version_string());
             game::current().start(dir / "blcore");
         } catch (const std::exception& ex) {
-            BLCORE_ERROR("Loading plugins failed: {}", ex.what());
+            BLCORE_ERROR("loading plugins failed: {}", ex.what());
         }
     }
 
-    return _original_is_debugger_present();
+    return _fn_is_debugger_present();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -56,12 +55,12 @@ BOOL WINAPI is_debugger_present_hook() {
 
 using ExitProcessFn = void(WINAPI*)(UINT exit_code);
 
-ExitProcessFn _original_exit_process = nullptr;
+ExitProcessFn _fn_exit_process{nullptr};
 std::atomic_bool _shutting_down{false};
 
 void WINAPI exit_process_hook(UINT exit_code) {
     if (!_shutting_down.exchange(true)) {
-        BLCORE_INFO("Shutting down");
+        BLCORE_INFO("shutting down");
         {
             const std::scoped_lock lock{_api_mutex};
             game::current().shutdown();
@@ -70,7 +69,7 @@ void WINAPI exit_process_hook(UINT exit_code) {
         logging::terminate(true);
     }
 
-    _original_exit_process(exit_code);
+    _fn_exit_process(exit_code);
 }
 
 void detach() {
@@ -82,7 +81,7 @@ void detach() {
 ////////////////////////////////////////////////////////////////////////////////
 
 MH_STATUS hook_kernel32(const char* name, void* detour, void** original) {
-    void* target = nullptr;
+    void* target{nullptr};
     MH_STATUS status = MH_CreateHookApiEx(L"kernel32", name, detour, original, &target);
     if (status == MH_OK) {
         status = MH_EnableHook(target);
@@ -106,11 +105,11 @@ void install_hooks(HMODULE h_module) {
     MH_STATUS status = hook_kernel32(
         "IsDebuggerPresent",
         reinterpret_cast<void*>(&is_debugger_present_hook),
-        reinterpret_cast<void**>(&_original_is_debugger_present)
+        reinterpret_cast<void**>(&_fn_is_debugger_present)
     );
     if (status != MH_OK) {
         BLCORE_ERROR(
-            "Failed to hook IsDebuggerPresent, plugins won't load: {}",
+            "failed to hook IsDebuggerPresent, plugins won't load: {}",
             MH_StatusToString(status)
         );
     }
@@ -121,11 +120,11 @@ void install_hooks(HMODULE h_module) {
     status = hook_kernel32(
         "ExitProcess",
         reinterpret_cast<void*>(&exit_process_hook),
-        reinterpret_cast<void**>(&_original_exit_process)
+        reinterpret_cast<void**>(&_fn_exit_process)
     );
     if (status != MH_OK) {
         BLCORE_ERROR(
-            "Failed to hook ExitProcess, plugins won't be shut down: {}",
+            "failed to hook ExitProcess, plugins won't be shut down: {}",
             MH_StatusToString(status)
         );
     }
