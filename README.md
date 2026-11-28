@@ -11,5 +11,5 @@ check that would otherwise refuse them.
 
 > Ensure you have the [plugin loader](https://github.com/bl-sdk/pluginloader/releases) installed (comes with the PythonSDK)
 
-1. Download the latest [blcore](https://github.com/Ry0511/blredirect/releases/latest)
-2. Extract both archives into the root of your game install
+1. Download the latest [blcore](https://github.com/Ry0511/blredirect/releases/latest) (x86 = original, x64 = enhanced)
+2. Extract the downloaded archive into the root of your game install
