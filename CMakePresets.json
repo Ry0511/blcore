@@ -17,6 +17,11 @@
       }
     },
     {
+      "name": "_msvc",
+      "hidden": true,
+      "toolchainFile": "${sourceDir}/cmake/msvc.cmake"
+    },
+    {
       "name": "_debug",
       "hidden": true,
       "cacheVariables": {
@@ -66,6 +71,7 @@
       "name": "msvc-x86-dbg",
       "inherits": [
         "_base",
+        "_msvc",
         "_clion_msvc_x86",
         "_debug",
         "_willow"
@@ -75,6 +81,7 @@
       "name": "msvc-x86-rel",
       "inherits": [
         "_base",
+        "_msvc",
         "_clion_msvc_x86",
         "_release",
         "_willow"
@@ -84,6 +91,7 @@
       "name": "msvc-x64-dbg",
       "inherits": [
         "_base",
+        "_msvc",
         "_clion_msvc_x64",
         "_debug",
         "_willow64"
@@ -93,6 +101,7 @@
       "name": "msvc-x64-rel",
       "inherits": [
         "_base",
+        "_msvc",
         "_clion_msvc_x64",
         "_release",
         "_willow64"

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 4.0)
 project(
     blcore
-    VERSION 0.2.1
+    VERSION 0.2.2
     LANGUAGES CXX C
 )
 
@@ -51,9 +51,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # shared compiler settings
 add_library(blcore_settings INTERFACE)
 target_compile_features(blcore_settings INTERFACE cxx_std_23)
-if (MSVC)
-  target_compile_options(blcore_settings INTERFACE /W4 /EHsc /utf-8)
-endif ()
+target_compile_options(blcore_settings INTERFACE ${TOOLCHAIN_WARNING_OPTIONS})
 
 ################################################################################
 # | BLCORE_COMMON |
@@ -107,10 +105,7 @@ target_link_libraries(blcore_dll PUBLIC blcore_common libhat::libhat PRIVATE min
 option(BLCORE_INSTALL "Install blcore.dll and its pdb" ${PROJECT_IS_TOP_LEVEL})
 if (BLCORE_INSTALL)
   install(TARGETS blcore_dll RUNTIME DESTINATION .)
-
-  if (MSVC)
-    install(FILES $<TARGET_PDB_FILE:blcore_dll> DESTINATION . OPTIONAL)
-  endif ()
+  install(FILES $<TARGET_PDB_FILE:blcore_dll> DESTINATION . OPTIONAL)
 endif ()
 
 ################################################################################
